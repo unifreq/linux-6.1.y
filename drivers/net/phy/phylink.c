@@ -1189,6 +1189,12 @@ static void phylink_major_config(struct phylink *pl, bool restart,
 			sfp_upstream_set_signal_rate(pl->sfp_bus, rate_kbd);
 	}
 
+	if (pl->sfp_bus) {
+		rate_kbd = phylink_interface_signal_rate(state->interface);
+		if (rate_kbd)
+			sfp_upstream_set_signal_rate(pl->sfp_bus, rate_kbd);
+	}
+
 	phylink_pcs_poll_start(pl);
 }
 
